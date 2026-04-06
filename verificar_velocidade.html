@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Programa Verifica Velocidade</title>
+</head>
+<body>
+
+<h1>Programa Verifica Velocidade</h1>
+
+<label>Velocidade Permitida:</label>
+<input type="number" id="permitida">
+<br><br>
+
+<label>Velocidade do Condutor:</label>
+<input type="number" id="atual">
+<br><br>
+
+<button onclick="verificar()">Verificar Velocidade</button>
+
+<p id="resposta"></p>
+
+<script>
+function verificar() {
+  let permitida = parseFloat(document.getElementById("permitida").value);
+  let atual = parseFloat(document.getElementById("atual").value);
+
+  if (atual <= permitida) {
+    document.getElementById("resposta").innerText = "Situação: Sem Multa";
+  } else if (atual <= permitida * 1.2) {
+    document.getElementById("resposta").innerText = "Situação: Multa Leve";
+  } else {
+    document.getElementById("resposta").innerText = "Situação: Multa Grave";
+  }
+}
+</script>
+
+</body>
+</html>

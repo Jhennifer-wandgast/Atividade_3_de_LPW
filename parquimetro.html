@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Programa Parquímetro</title>
+</head>
+<body>
+
+<h1>Programa Parquímetro</h1>
+
+<label>Valor R$:</label>
+<input type="number" id="valor" step="0.01">
+<br><br>
+
+<button onclick="calcular()">Confirmar Depósito</button>
+
+<p id="tempo"></p>
+<p id="troco"></p>
+
+<script>
+function calcular() {
+  let valor = parseFloat(document.getElementById("valor").value);
+
+  if (valor < 1.00) {
+    document.getElementById("tempo").innerText = "Valor insuficiente";
+    document.getElementById("troco").innerText = "";
+    return;
+  }
+
+  let tempo = 0;
+  let troco = 0;
+
+  if (valor >= 3.00) {
+    tempo = 120;
+    troco = valor - 3.00;
+  } else if (valor >= 1.75) {
+    tempo = 60;
+    troco = valor - 1.75;
+  } else {
+    tempo = 30;
+    troco = valor - 1.00;
+  }
+
+  document.getElementById("tempo").innerText = "Tempo: " + tempo + " min";
+  document.getElementById("troco").innerText = "Troco R$: " + troco.toFixed(2);
+}
+</script>
+
+</body>
+</html>
